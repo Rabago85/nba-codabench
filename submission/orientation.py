@@ -1,4 +1,3 @@
-
 import numpy as np
 
 HOOP_LEFT = np.array([5.25, 25.0])
