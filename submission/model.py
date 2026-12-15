@@ -29,11 +29,9 @@ class Model:
         self.warmup = int(cfg.get("warmup_windows", 0))
 
     def logit(self, F: np.ndarray) -> np.ndarray:
-        """F (..., n_features) -> log-odds (...). Plain numpy logistic regression."""
         return ((F - self.mean) / self.scale) @ self.w + self.b
 
     def score(self, F: np.ndarray) -> np.ndarray:
-        """F (..., n_features) -> probability (...)."""
         return 1.0 / (1.0 + np.exp(-np.clip(self.logit(F), -60, 60)))
 
     def predict(self, tracking):
