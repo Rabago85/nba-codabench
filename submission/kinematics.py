@@ -7,8 +7,9 @@ POLYORDER = 2
 
 
 def block_slices(block_id: np.ndarray) -> list:
-    edges = np.r_[0, np.flatnonzero(np.diff(block_id) != 0) + 1, len(block_id)]
-    return list(zip(edges[:-1], edges[1:]))
+    change_idx = list(map(int, np.flatnonzero(np.diff(block_id)) + 1))
+    change_idx_full = [0] + change_idx + [len(block_id)]
+    return list(zip(change_idx_full[:-1], change_idx_full[1:]))
 
 
 def _sg(x: np.ndarray, deriv: int, window: int, poly: int, dt: float) -> np.ndarray:

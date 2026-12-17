@@ -2,16 +2,18 @@ import numpy as np
 
 from kinematics import block_slices
 
-
 def make_windows(block_id: np.ndarray, size: int, stride: int) -> list:
-    
-    out = []
-    for a, b in block_slices(np.asarray(block_id)):
-        if b - a <= size:
-            out.append((a, b))
+    block_slices_list = block_slices(block_id)
+    windows = []
+    for slice in block_slices_list:
+        start, stop = slice
+        if stop - start <= size:
+            windows.append(slice)
             continue
-        starts = list(range(a, b - size + 1, stride))
-        if starts[-1] + size < b:
-            starts.append(b - size)
-        out += [(s, s + size) for s in starts]
-    return out
+        else:
+            slices = list(map(lambda x: (x, x+size), range(start, stop - size + 1, stride)))
+            if slices[-1][1] < stop:
+                slices.append((stop - size, stop))
+            windows.extend(slices)
+    return windows
+
