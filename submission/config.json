@@ -58,5 +58,6 @@
   "minimum_assignment_seconds": 1.0,
   "switch_threshold": 16.0,
   "warmup_windows": 0,
-  "n_train_rows": 13600
+  "n_train_rows": 13600,
+  "backdate_floor": 3.0
 }

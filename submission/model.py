@@ -27,6 +27,7 @@ class Model:
         self.min_duration = float(cfg["minimum_assignment_seconds"])
         self.threshold = float(cfg.get("switch_threshold", 0.0))
         self.warmup = int(cfg.get("warmup_windows", 0))
+        self.floor = float(cfg.get("backdate_floor", 0.0))                     
 
     def logit(self, F: np.ndarray) -> np.ndarray:
         return ((F - self.mean) / self.scale) @ self.w + self.b
@@ -58,7 +59,7 @@ class Model:
         for blk in np.unique(win_block):                                    
             idx = np.flatnonzero(win_block == blk)
             if self.threshold > 0:
-                window_assign[idx] = cusum_windows(Z[idx], self.threshold, self.warmup)
+                window_assign[idx] = cusum_windows(Z[idx], self.threshold, self.warmup, self.floor)
             else:
                 for k in idx:
                     window_assign[k] = hungarian_assign(1.0 / (1.0 + np.exp(-np.clip(Z[k], -60, 60))))
